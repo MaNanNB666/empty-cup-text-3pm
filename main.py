@@ -1,15 +1,17 @@
-"""Empty-cup text entry: print it, then mirror to /output."""
+"""The 3 p.m. text an empty coffee cup would send its owner."""
+
 import os
 
-TEXT = "3:04 PM, still empty. Your spreadsheet got refills; I got a view."
+MESSAGE = "3:04 PM, still empty. Your spreadsheet got refills; I got a view."
 
 
 def main() -> None:
-    print(TEXT)
+    assert "\n" not in MESSAGE, "the entry is a single text message"
+    print(MESSAGE, flush=True)
     try:
         os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(TEXT + "\n")
+        with open(os.path.join("/output", "entry.txt"), "w", encoding="utf-8") as fh:
+            fh.write(MESSAGE + "\n")
     except OSError:
         pass
 
